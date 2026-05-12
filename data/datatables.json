@@ -1,0 +1,8 @@
+{
+  "tables": [
+    { "id": "equipment",  "csv": "res://data/equipment.csv",  "key": "id", "row_class": "EquipmentRow" },
+    { "id": "monster",    "csv": "res://data/monster.csv",    "key": "id", "row_class": "MonsterRow" },
+    { "id": "demo_item",  "csv": "res://data/demo_item.csv",  "key": "id", "row_class": "DemoItemRow" }
+  ],
+  "gen_dir": "res://generated/datatable"
+}

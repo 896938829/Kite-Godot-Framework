@@ -1,0 +1,69 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://demo/subs/demo_tween.gd" id="1"]
+[ext_resource type="Texture2D" path="res://icon.svg" id="2"]
+
+[node name="DemoTween" type="Node"]
+script = ExtResource("1")
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Sprite" type="Sprite2D" parent="World"]
+texture = ExtResource("2")
+scale = Vector2(0.2, 0.2)
+position = Vector2(40, 200)
+
+[node name="Layout" type="VBoxContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = -16.0
+
+[node name="Title" type="Label" parent="Layout"]
+text = "Tween —— 链式段 + 16 ease + loop/yoyo + 时基。ESC 返 Hub。"
+
+[node name="TopBar" type="HBoxContainer" parent="Layout"]
+
+[node name="BtnPause" type="Button" parent="Layout/TopBar"]
+text = "Pause Layer"
+
+[node name="BtnResume" type="Button" parent="Layout/TopBar"]
+text = "Resume Layer"
+
+[node name="BtnRemove" type="Button" parent="Layout/TopBar"]
+text = "Remove Layer"
+
+[node name="Bar" type="HBoxContainer" parent="Layout"]
+
+[node name="EaseLabel" type="Label" parent="Layout/Bar"]
+text = "ease:"
+
+[node name="OptEase" type="OptionButton" parent="Layout/Bar"]
+
+[node name="CbLoop" type="CheckBox" parent="Layout/Bar"]
+text = "loop(-1)"
+
+[node name="CbYoyo" type="CheckBox" parent="Layout/Bar"]
+text = "yoyo"
+
+[node name="BaseLabel" type="Label" parent="Layout/Bar"]
+text = "time_base:"
+
+[node name="OptBase" type="OptionButton" parent="Layout/Bar"]
+
+[node name="Bar2" type="HBoxContainer" parent="Layout"]
+
+[node name="BtnPlay" type="Button" parent="Layout/Bar2"]
+text = "Play sequence"
+
+[node name="BtnCancel" type="Button" parent="Layout/Bar2"]
+text = "Cancel"
+
+[connection signal="pressed" from="Layout/TopBar/BtnPause" to="." method="_on_pause_pressed"]
+[connection signal="pressed" from="Layout/TopBar/BtnResume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="Layout/TopBar/BtnRemove" to="." method="_on_remove_pressed"]
+[connection signal="pressed" from="Layout/Bar2/BtnPlay" to="." method="_on_btn_play_pressed"]
+[connection signal="pressed" from="Layout/Bar2/BtnCancel" to="." method="_on_btn_cancel_pressed"]

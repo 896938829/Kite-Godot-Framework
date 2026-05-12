@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://xy8ha75nwihb"
+
+[deps]
+
+files=["res://data/demo_item.name.translation", "res://data/demo_item.kind.translation", "res://data/demo_item.price.translation", "res://data/demo_item.enabled.translation", "res://data/demo_item.size.translation", "res://data/demo_item.pos.translation", "res://data/demo_item.color.translation", "res://data/demo_item.tags.translation", "res://data/demo_item.slots.translation"]
+
+source_file="res://data/demo_item.csv"
+dest_files=["res://data/demo_item.name.translation", "res://data/demo_item.kind.translation", "res://data/demo_item.price.translation", "res://data/demo_item.enabled.translation", "res://data/demo_item.size.translation", "res://data/demo_item.pos.translation", "res://data/demo_item.color.translation", "res://data/demo_item.tags.translation", "res://data/demo_item.slots.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

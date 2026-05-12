@@ -1,0 +1,55 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://demo/subs/demo_datatable.gd" id="1"]
+
+[node name="DemoDatatable" type="Node"]
+script = ExtResource("1")
+
+[node name="Layout" type="VBoxContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = -16.0
+
+[node name="Title" type="Label" parent="Layout"]
+text = "DataTable —— equipment/monster/demo_item。改 demo_item.csv 后点 Reload。ESC 返 Hub。"
+
+[node name="TopBar" type="HBoxContainer" parent="Layout"]
+
+[node name="BtnPause" type="Button" parent="Layout/TopBar"]
+text = "Pause Layer"
+
+[node name="BtnResume" type="Button" parent="Layout/TopBar"]
+text = "Resume Layer"
+
+[node name="BtnRemove" type="Button" parent="Layout/TopBar"]
+text = "Remove Layer"
+
+[node name="Bar" type="HBoxContainer" parent="Layout"]
+
+[node name="BtnReload" type="Button" parent="Layout/Bar"]
+text = "Reload demo_item"
+
+[node name="BtnFilter" type="Button" parent="Layout/Bar"]
+text = "Filter demo_item: enabled && rare"
+
+[node name="StatusLabel" type="Label" parent="Layout"]
+text = "(未 reload)"
+
+[node name="Tabs" type="TabContainer" parent="Layout"]
+size_flags_vertical = 3
+
+[node name="Equipment" type="ItemList" parent="Layout/Tabs"]
+
+[node name="Monster" type="ItemList" parent="Layout/Tabs"]
+
+[node name="DemoItem" type="ItemList" parent="Layout/Tabs"]
+
+[connection signal="pressed" from="Layout/TopBar/BtnPause" to="." method="_on_pause_pressed"]
+[connection signal="pressed" from="Layout/TopBar/BtnResume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="Layout/TopBar/BtnRemove" to="." method="_on_remove_pressed"]
+[connection signal="pressed" from="Layout/Bar/BtnReload" to="." method="_on_btn_reload_pressed"]
+[connection signal="pressed" from="Layout/Bar/BtnFilter" to="." method="_on_btn_filter_pressed"]

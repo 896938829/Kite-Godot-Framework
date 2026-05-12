@@ -1,0 +1,6 @@
+id,name,kind,price,enabled,size,pos,color,tags,slots
+int,String,StringName,float,bool,Vector2,Vector3,Color,Array[StringName],Array[int]
+# demo 用：覆盖 CSV parser 支持的全类型
+1,木剑,weapon,10.5,true,1.0|0.2,0|0|0,0.8|0.6|0.3|1,common|melee,1
+2,铁剑,weapon,50.0,true,1.0|0.3,0|0|0,0.7|0.7|0.8|1,rare|melee,1|2
+3,布甲,armor,5.0,false,2.0|3.0,0|0|0,0.4|0.4|0.6|1,common|armor,2|3

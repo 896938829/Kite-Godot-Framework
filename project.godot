@@ -1,0 +1,37 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="YourProjectName"
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.6", "GL Compatibility")
+config/icon="res://icon.svg"
+
+[autoload]
+
+KiteLog="*res://framework/debug/logger.gd"
+EventBus="*res://framework/event/event_bus.gd"
+SingletonRegistry="*res://framework/singleton/singleton_registry.gd"
+PoolManager="*res://framework/pool/pool_manager.gd"
+DataTableManager="*res://framework/datatable/datatable_manager.gd"
+DataTableBootstrap="*res://generated/datatable/_bootstrap.gd"
+KiteDebug="*res://framework/debug/overlay/kite_debug.gd"
+KiteProfileFramePump="*res://framework/debug/perf/_internal/frame_pump.gd"
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+
+[rendering]
+
+rendering_device/driver.windows="d3d12"
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://ccvfdevkuke6d"
+
+[deps]
+
+files=["res://data/monster.name.translation", "res://data/monster.hp.translation", "res://data/monster.speed.translation"]
+
+source_file="res://data/monster.csv"
+dest_files=["res://data/monster.name.translation", "res://data/monster.hp.translation", "res://data/monster.speed.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

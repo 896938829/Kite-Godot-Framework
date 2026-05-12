@@ -1,0 +1,62 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://demo/subs/demo_eventbus.gd" id="1"]
+
+[node name="DemoEventbus" type="Node"]
+script = ExtResource("1")
+
+[node name="Layout" type="VBoxContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = -16.0
+
+[node name="Title" type="Label" parent="Layout"]
+text = "EventBus —— 发布/订阅 + 死回调自清。按 ESC 返回 Hub。"
+
+[node name="TopBar" type="HBoxContainer" parent="Layout"]
+
+[node name="BtnPause" type="Button" parent="Layout/TopBar"]
+text = "Pause Layer"
+
+[node name="BtnResume" type="Button" parent="Layout/TopBar"]
+text = "Resume Layer"
+
+[node name="BtnRemove" type="Button" parent="Layout/TopBar"]
+text = "Remove Layer"
+
+[node name="Actions" type="HBoxContainer" parent="Layout"]
+
+[node name="BtnHello" type="Button" parent="Layout/Actions"]
+text = "Emit \"hello\""
+
+[node name="BtnTick" type="Button" parent="Layout/Actions"]
+text = "Emit \"tick\"（回调内再 subscribe 一个）"
+
+[node name="BtnFreeA" type="Button" parent="Layout/Actions"]
+text = "Free Subscriber A"
+
+[node name="BtnReset" type="Button" parent="Layout/Actions"]
+text = "Reset"
+
+[node name="SubLabels" type="VBoxContainer" parent="Layout"]
+
+[node name="LabelA" type="Label" parent="Layout/SubLabels"]
+text = "Subscriber A — hits=0"
+
+[node name="LabelB" type="Label" parent="Layout/SubLabels"]
+text = "Subscriber B — hits=0"
+
+[node name="LabelExtra" type="Label" parent="Layout/SubLabels"]
+text = "Extra subscriber — (未注入)"
+
+[connection signal="pressed" from="Layout/TopBar/BtnPause" to="." method="_on_pause_pressed"]
+[connection signal="pressed" from="Layout/TopBar/BtnResume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="Layout/TopBar/BtnRemove" to="." method="_on_remove_pressed"]
+[connection signal="pressed" from="Layout/Actions/BtnHello" to="." method="_on_btn_emit_hello_pressed"]
+[connection signal="pressed" from="Layout/Actions/BtnTick" to="." method="_on_btn_emit_tick_pressed"]
+[connection signal="pressed" from="Layout/Actions/BtnFreeA" to="." method="_on_btn_free_a_pressed"]
+[connection signal="pressed" from="Layout/Actions/BtnReset" to="." method="_on_btn_reset_pressed"]

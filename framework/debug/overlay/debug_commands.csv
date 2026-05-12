@@ -1,0 +1,10 @@
+id,event_name,arg_names,arg_types,arg_required,help
+spawn,debug.cmd.spawn,type|count,String|int,1|0,生成实体
+fps_cap,debug.cmd.fps_cap,value,int,1,锁帧率
+god,debug.cmd.god,enable,bool,0,无敌切换
+test1,debug.cmd.test1,,,,占位测试指令
+perf_on,debug.cmd.perf_on,,,,打开 perf profile
+perf_off,debug.cmd.perf_off,,,,关闭 perf 并清状态
+perf_layer,debug.cmd.perf_layer,on,bool,1,Layer 自动采开关
+perf_period,debug.cmd.perf_period,p,String,1,周期切换 frame/1s/5s/30s/60s
+perf_reset,debug.cmd.perf_reset,,,,清桶不关

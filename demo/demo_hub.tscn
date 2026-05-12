@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://cixat2pfojehd"]
+
+[ext_resource type="Script" path="res://demo/demo_hub.gd" id="1"]
+
+[node name="DemoHub" type="Node" unique_id=1693914946]
+script = ExtResource("1")
+
+[node name="Layout" type="VBoxContainer" parent="." unique_id=1458554424]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = -16.0
+
+[node name="Title" type="Label" parent="Layout" unique_id=755862815]
+layout_mode = 2
+text = "Kite 框架 Demo Hub —— F6 跑此场景，按下方按钮进入子 demo。Ctrl+Shift+~ 唤出 Debug Overlay。"
+
+[node name="BtnEventbus" type="Button" parent="Layout" unique_id=116006217]
+layout_mode = 2
+text = "EventBus —— 发布/订阅 + 死回调自清"
+
+[node name="BtnSingleton" type="Button" parent="Layout" unique_id=938401322]
+layout_mode = 2
+text = "Singleton —— 懒构造 + process-wide 单例"
+
+[node name="BtnPool" type="Button" parent="Layout" unique_id=1152948099]
+layout_mode = 2
+text = "ObjectPool —— 子弹池 prewarm/acquire/release"
+
+[node name="BtnTimer" type="Button" parent="Layout" unique_id=1839633663]
+layout_mode = 2
+text = "Timer —— delay/every 三时基 + Layer 联动"
+
+[node name="BtnFsm" type="Button" parent="Layout" unique_id=1286174984]
+layout_mode = 2
+text = "FSM —— Callable+子类 + push/pop + transparent_update"
+
+[node name="BtnTween" type="Button" parent="Layout" unique_id=1813481888]
+layout_mode = 2
+text = "Tween —— 链式段 + repeat/loop/yoyo + 16 缓动"
+
+[node name="BtnDatatable" type="Button" parent="Layout" unique_id=1777117196]
+layout_mode = 2
+text = "DataTable —— equipment/monster/demo_item + Reload"
+
+[node name="BtnLog" type="Button" parent="Layout" unique_id=201110463]
+layout_mode = 2
+text = "KiteLog —— 级别/白黑名单/文件输出"
+
+[connection signal="pressed" from="Layout/BtnEventbus" to="." method="_on_btn_eventbus_pressed"]
+[connection signal="pressed" from="Layout/BtnSingleton" to="." method="_on_btn_singleton_pressed"]
+[connection signal="pressed" from="Layout/BtnPool" to="." method="_on_btn_pool_pressed"]
+[connection signal="pressed" from="Layout/BtnTimer" to="." method="_on_btn_timer_pressed"]
+[connection signal="pressed" from="Layout/BtnFsm" to="." method="_on_btn_fsm_pressed"]
+[connection signal="pressed" from="Layout/BtnTween" to="." method="_on_btn_tween_pressed"]
+[connection signal="pressed" from="Layout/BtnDatatable" to="." method="_on_btn_datatable_pressed"]
+[connection signal="pressed" from="Layout/BtnLog" to="." method="_on_btn_log_pressed"]

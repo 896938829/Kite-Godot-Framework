@@ -1,0 +1,72 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://demo/subs/demo_fsm.gd" id="1"]
+[ext_resource type="Texture2D" path="res://icon.svg" id="2"]
+
+[node name="DemoFsm" type="Node"]
+script = ExtResource("1")
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Sprite" type="Sprite2D" parent="World"]
+texture = ExtResource("2")
+scale = Vector2(0.15, 0.15)
+position = Vector2(40, 320)
+
+[node name="Layout" type="VBoxContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = -16.0
+
+[node name="Title" type="Label" parent="Layout"]
+text = "FSM —— idle/chase/attack + push pause_menu(opaque) / hud_overlay(transparent)。Ctrl+Shift+~ 用 demo_spawn_enemy 多挂一个 sprite。"
+
+[node name="TopBar" type="HBoxContainer" parent="Layout"]
+
+[node name="BtnPause" type="Button" parent="Layout/TopBar"]
+text = "Pause Layer"
+
+[node name="BtnResume" type="Button" parent="Layout/TopBar"]
+text = "Resume Layer"
+
+[node name="BtnRemove" type="Button" parent="Layout/TopBar"]
+text = "Remove Layer"
+
+[node name="Bar" type="HBoxContainer" parent="Layout"]
+
+[node name="BtnIdle" type="Button" parent="Layout/Bar"]
+text = "→ idle"
+
+[node name="BtnChase" type="Button" parent="Layout/Bar"]
+text = "→ chase"
+
+[node name="BtnAttack" type="Button" parent="Layout/Bar"]
+text = "→ attack"
+
+[node name="Bar2" type="HBoxContainer" parent="Layout"]
+
+[node name="BtnPushPause" type="Button" parent="Layout/Bar2"]
+text = "Push PauseMenu (opaque)"
+
+[node name="BtnPushHud" type="Button" parent="Layout/Bar2"]
+text = "Push HUD (transparent)"
+
+[node name="BtnPop" type="Button" parent="Layout/Bar2"]
+text = "Pop"
+
+[node name="StackLabel" type="Label" parent="Layout"]
+text = "FSM stack depth=0 top="
+
+[connection signal="pressed" from="Layout/TopBar/BtnPause" to="." method="_on_pause_pressed"]
+[connection signal="pressed" from="Layout/TopBar/BtnResume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="Layout/TopBar/BtnRemove" to="." method="_on_remove_pressed"]
+[connection signal="pressed" from="Layout/Bar/BtnIdle" to="." method="_on_btn_idle_pressed"]
+[connection signal="pressed" from="Layout/Bar/BtnChase" to="." method="_on_btn_chase_pressed"]
+[connection signal="pressed" from="Layout/Bar/BtnAttack" to="." method="_on_btn_attack_pressed"]
+[connection signal="pressed" from="Layout/Bar2/BtnPushPause" to="." method="_on_btn_push_pause_pressed"]
+[connection signal="pressed" from="Layout/Bar2/BtnPushHud" to="." method="_on_btn_push_hud_pressed"]
+[connection signal="pressed" from="Layout/Bar2/BtnPop" to="." method="_on_btn_pop_pressed"]

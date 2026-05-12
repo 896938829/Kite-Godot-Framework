@@ -1,0 +1,6 @@
+id,name,hp,speed
+int,String,int,float
+# 怪物示例数据
+1,史莱姆,30,1.5
+2,哥布林,50,2.0
+3,巨魔,200,0.8

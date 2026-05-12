@@ -1,0 +1,6 @@
+id,name,hp,tags
+int,String,int,Array[StringName]
+# 装备示例数据
+1,木剑,10,weapon|common
+2,铁剑,25,weapon|rare
+3,布甲,5,armor|common

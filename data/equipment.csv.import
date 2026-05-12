@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://cqj2cmy1a4w4x"
+
+[deps]
+
+files=["res://data/equipment.name.translation", "res://data/equipment.hp.translation", "res://data/equipment.tags.translation"]
+
+source_file="res://data/equipment.csv"
+dest_files=["res://data/equipment.name.translation", "res://data/equipment.hp.translation", "res://data/equipment.tags.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

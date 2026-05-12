@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://cd8c7reju43dl"
+
+[deps]
+
+files=["res://framework/debug/overlay/debug_commands.event.translation", "res://framework/debug/overlay/debug_commands.arg.translation", "res://framework/debug/overlay/debug_commands.arg.translation", "res://framework/debug/overlay/debug_commands.arg.translation", "res://framework/debug/overlay/debug_commands.help.translation"]
+
+source_file="res://framework/debug/overlay/debug_commands.csv"
+dest_files=["res://framework/debug/overlay/debug_commands.event.translation", "res://framework/debug/overlay/debug_commands.arg.translation", "res://framework/debug/overlay/debug_commands.arg.translation", "res://framework/debug/overlay/debug_commands.arg.translation", "res://framework/debug/overlay/debug_commands.help.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

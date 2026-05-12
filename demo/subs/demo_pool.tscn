@@ -1,0 +1,67 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://demo/subs/demo_pool.gd" id="1"]
+
+[node name="DemoPool" type="Node"]
+script = ExtResource("1")
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Layout" type="VBoxContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = -16.0
+
+[node name="Title" type="Label" parent="Layout"]
+text = "ObjectPool —— 池内放 Sprite2D Node；Layer 自己 tick 活跃子弹。"
+
+[node name="TopBar" type="HBoxContainer" parent="Layout"]
+
+[node name="BtnPause" type="Button" parent="Layout/TopBar"]
+text = "Pause Layer"
+
+[node name="BtnResume" type="Button" parent="Layout/TopBar"]
+text = "Resume Layer"
+
+[node name="BtnRemove" type="Button" parent="Layout/TopBar"]
+text = "Remove Layer"
+
+[node name="Actions" type="HBoxContainer" parent="Layout"]
+
+[node name="BtnAcquire1" type="Button" parent="Layout/Actions"]
+text = "Acquire 1"
+
+[node name="BtnAcquire10" type="Button" parent="Layout/Actions"]
+text = "Acquire 10"
+
+[node name="BtnReleaseAll" type="Button" parent="Layout/Actions"]
+text = "Release All"
+
+[node name="MaxBar" type="HBoxContainer" parent="Layout"]
+
+[node name="MaxLabel" type="Label" parent="Layout/MaxBar"]
+text = "max_size:"
+
+[node name="MaxSlider" type="HSlider" parent="Layout/MaxBar"]
+custom_minimum_size = Vector2(200, 0)
+min_value = 1.0
+max_value = 200.0
+step = 1.0
+value = 100.0
+
+[node name="MaxValueLabel" type="Label" parent="Layout/MaxBar"]
+text = "max_size=100"
+
+[node name="StatsLabel" type="Label" parent="Layout"]
+text = "Idle=0 Active=0 max_size=100"
+
+[connection signal="pressed" from="Layout/TopBar/BtnPause" to="." method="_on_pause_pressed"]
+[connection signal="pressed" from="Layout/TopBar/BtnResume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="Layout/TopBar/BtnRemove" to="." method="_on_remove_pressed"]
+[connection signal="pressed" from="Layout/Actions/BtnAcquire1" to="." method="_on_btn_acquire1_pressed"]
+[connection signal="pressed" from="Layout/Actions/BtnAcquire10" to="." method="_on_btn_acquire10_pressed"]
+[connection signal="pressed" from="Layout/Actions/BtnReleaseAll" to="." method="_on_btn_release_all_pressed"]

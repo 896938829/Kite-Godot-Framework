@@ -1,0 +1,59 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://demo/subs/demo_singleton.gd" id="1"]
+
+[node name="DemoSingleton" type="Node"]
+script = ExtResource("1")
+
+[node name="Layout" type="VBoxContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = -16.0
+
+[node name="Title" type="Label" parent="Layout"]
+text = "Singleton —— 懒构造 + process-wide。ESC 返 Hub；切到别处再回来字典仍在。"
+
+[node name="TopBar" type="HBoxContainer" parent="Layout"]
+
+[node name="BtnPause" type="Button" parent="Layout/TopBar"]
+text = "Pause Layer"
+
+[node name="BtnResume" type="Button" parent="Layout/TopBar"]
+text = "Resume Layer"
+
+[node name="BtnRemove" type="Button" parent="Layout/TopBar"]
+text = "Remove Layer"
+
+[node name="KvBar" type="HBoxContainer" parent="Layout"]
+
+[node name="KeyEdit" type="LineEdit" parent="Layout/KvBar"]
+placeholder_text = "key"
+
+[node name="ValEdit" type="LineEdit" parent="Layout/KvBar"]
+placeholder_text = "value"
+
+[node name="BtnSet" type="Button" parent="Layout/KvBar"]
+text = "Set"
+
+[node name="BtnGet" type="Button" parent="Layout/KvBar"]
+text = "Get"
+
+[node name="BtnDestroy" type="Button" parent="Layout/KvBar"]
+text = "Destroy Instance"
+
+[node name="GetResult" type="Label" parent="Layout"]
+text = "Get(...) = ..."
+
+[node name="StateLabel" type="Label" parent="Layout"]
+text = "Singleton snapshot: {}"
+
+[connection signal="pressed" from="Layout/TopBar/BtnPause" to="." method="_on_pause_pressed"]
+[connection signal="pressed" from="Layout/TopBar/BtnResume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="Layout/TopBar/BtnRemove" to="." method="_on_remove_pressed"]
+[connection signal="pressed" from="Layout/KvBar/BtnSet" to="." method="_on_btn_set_pressed"]
+[connection signal="pressed" from="Layout/KvBar/BtnGet" to="." method="_on_btn_get_pressed"]
+[connection signal="pressed" from="Layout/KvBar/BtnDestroy" to="." method="_on_btn_destroy_pressed"]

@@ -1,0 +1,97 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://demo/subs/demo_log.gd" id="1"]
+
+[node name="DemoLog" type="Node"]
+script = ExtResource("1")
+
+[node name="Layout" type="VBoxContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = -16.0
+
+[node name="Title" type="Label" parent="Layout"]
+text = "KiteLog —— 4 级别 + 白/黑名单 + 文件输出（user://demo_log.txt）。退出本子 demo 自动复位配置。ESC 返 Hub。"
+
+[node name="TopBar" type="HBoxContainer" parent="Layout"]
+
+[node name="BtnPause" type="Button" parent="Layout/TopBar"]
+text = "Pause Layer"
+
+[node name="BtnResume" type="Button" parent="Layout/TopBar"]
+text = "Resume Layer"
+
+[node name="BtnRemove" type="Button" parent="Layout/TopBar"]
+text = "Remove Layer"
+
+[node name="TagBar" type="HBoxContainer" parent="Layout"]
+
+[node name="TagLabel" type="Label" parent="Layout/TagBar"]
+text = "tag:"
+
+[node name="TagEdit" type="LineEdit" parent="Layout/TagBar"]
+text = "demo"
+
+[node name="MsgLabel" type="Label" parent="Layout/TagBar"]
+text = "msg:"
+
+[node name="MsgEdit" type="LineEdit" parent="Layout/TagBar"]
+text = "hello"
+
+[node name="LevelBar" type="HBoxContainer" parent="Layout"]
+
+[node name="MinLabel" type="Label" parent="Layout/LevelBar"]
+text = "min_level:"
+
+[node name="OptLevel" type="OptionButton" parent="Layout/LevelBar"]
+
+[node name="BtnDebug" type="Button" parent="Layout/LevelBar"]
+text = "DEBUG"
+
+[node name="BtnInfo" type="Button" parent="Layout/LevelBar"]
+text = "INFO"
+
+[node name="BtnWarn" type="Button" parent="Layout/LevelBar"]
+text = "WARN"
+
+[node name="BtnError" type="Button" parent="Layout/LevelBar"]
+text = "ERROR"
+
+[node name="FilterBar" type="HBoxContainer" parent="Layout"]
+
+[node name="AllowLabel" type="Label" parent="Layout/FilterBar"]
+text = "tag_filter (allow, 逗号分隔):"
+
+[node name="AllowEdit" type="LineEdit" parent="Layout/FilterBar"]
+
+[node name="BlockLabel" type="Label" parent="Layout/FilterBar"]
+text = "tag_block (block):"
+
+[node name="BlockEdit" type="LineEdit" parent="Layout/FilterBar"]
+
+[node name="BtnApply" type="Button" parent="Layout/FilterBar"]
+text = "Apply"
+
+[node name="FileBar" type="HBoxContainer" parent="Layout"]
+
+[node name="CbToFile" type="CheckBox" parent="Layout/FileBar"]
+text = "to_file"
+
+[node name="FileLabel" type="Label" parent="Layout/FileBar"]
+text = "file_path:"
+
+[node name="FileEdit" type="LineEdit" parent="Layout/FileBar"]
+text = "user://demo_log.txt"
+
+[connection signal="pressed" from="Layout/TopBar/BtnPause" to="." method="_on_pause_pressed"]
+[connection signal="pressed" from="Layout/TopBar/BtnResume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="Layout/TopBar/BtnRemove" to="." method="_on_remove_pressed"]
+[connection signal="pressed" from="Layout/LevelBar/BtnDebug" to="." method="_on_btn_debug_pressed"]
+[connection signal="pressed" from="Layout/LevelBar/BtnInfo" to="." method="_on_btn_info_pressed"]
+[connection signal="pressed" from="Layout/LevelBar/BtnWarn" to="." method="_on_btn_warn_pressed"]
+[connection signal="pressed" from="Layout/LevelBar/BtnError" to="." method="_on_btn_error_pressed"]
+[connection signal="pressed" from="Layout/FilterBar/BtnApply" to="." method="_on_btn_apply_filter_pressed"]
