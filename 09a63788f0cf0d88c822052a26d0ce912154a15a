@@ -1,0 +1,29 @@
+README.en.md
+  cab5fd6e69ae312f 1-144
+.gitignore
+  cab5fd6e69ae312f 1-5,7-21,23-26,28-32,34-82
+README.md
+  cab5fd6e69ae312f 1-144
+LICENSE
+  cab5fd6e69ae312f 1-21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.2.17",
+  "base_commit_sha": "09a63788f0cf0d88c822052a26d0ce912154a15a",
+  "prompts": {
+    "cab5fd6e69ae312f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13342c42-87a1-4662-9683-95b989c7f989",
+        "model": "claude-opus-4-7"
+      },
+      "human_author": "p-Wangsb",
+      "messages": [],
+      "total_additions": 387,
+      "total_deletions": 2,
+      "accepted_lines": 387,
+      "overriden_lines": 0
+    }
+  }
+}
